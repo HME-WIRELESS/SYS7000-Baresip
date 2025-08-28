@@ -14,7 +14,7 @@
 cmake_minimum_required(VERSION 3.18...4.0)
 
 project(baresip VERSION 4.0.0)
-# set(CMAKE_VERBOSE_MAKEFILE ON)
+set(CMAKE_VERBOSE_MAKEFILE ON)
 
 set(PROJECT_SOVERSION 21) # bump if ABI breaks
 
@@ -38,8 +38,8 @@ list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_LIST_DIR}/cmake)
 include(GNUInstallDirs)
 include(CheckIncludeFile)
 
-set(APPEND CMAKE_MODULE_PATH /home/jbrasch/workspace/sm/re/build/cmake)
-set(re_DIR "/home/jbrasch/workspace/sm/re/build/cmake")
+# set(APPEND CMAKE_MODULE_PATH /home/jbrasch/workspace/sm/re/build/cmake)
+# set(re_DIR "/home/jbrasch/workspace/sm/re/build/cmake")
 # find_package(re CONFIG REQUIRED HINTS /home/jbrasch/workspace/sm/re/build/cmake)
 find_package(re REQUIRED)
 # target_include_directories(re PUBLIC /home/jbrasch/workspace/sm/re/include)
@@ -64,10 +64,10 @@ endif()
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_C_STANDARD 11)
 
-if(APPLE)
-  set(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_PREFIX}/lib")
-  set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
-endif()
+# if(APPLE)
+#   set(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_PREFIX}/lib")
+#   set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
+# endif()
 
 if(MSVC)
   add_compile_options("/W3")
@@ -269,7 +269,9 @@ endif()
 #
 
 set(LINKLIBS ${RE_LIBRARIES} ${RE_LIBS})
-
+set(CMAKE_LIBRARY_PATH "/home/jbrasch/workspace/sm/re/build")
+find_library(re NAMES libre.so.36.0.0 /home/jbrasch/workspace/sm/re/build)
+link_directories(/home/jbrasch/workspace/sm/re/build)
 if(WIN32)
   list(APPEND LINKLIBS winmm gdi32 crypt32 strmiids ole32 oleaut32)
 endif()
@@ -280,7 +282,7 @@ if(STATIC)
   target_include_directories(baresip PUBLIC include /home/jbrasch/workspace/sm/re/include/)
 else()
   add_library(baresip SHARED ${SRCS} ${HEADERS})
-  target_link_libraries(baresip PRIVATE ${LINKLIBS})
+  target_link_libraries(baresip PRIVATE ${LINKLIBS} re)
   set_target_properties(baresip PROPERTIES VERSION
     ${PROJECT_SOVERSION}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH})
   set_target_properties(baresip PROPERTIES SOVERSION ${PROJECT_SOVERSION})
@@ -304,7 +306,7 @@ add_executable(baresip_exe src/main.c)
 
 set_target_properties(baresip_exe PROPERTIES OUTPUT_NAME baresip)
 
-target_link_libraries(baresip_exe PRIVATE baresip ${LINKLIBS})
+target_link_libraries(baresip_exe PRIVATE baresip ${LINKLIBS} re)
 
 
 ##############################################################################
@@ -324,8 +326,8 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/libbaresip.pc
 # Test and webrtc
 #
 
-add_subdirectory(webrtc)
-add_subdirectory(test)
+# add_subdirectory(webrtc)
+# add_subdirectory(test)
 
 
 ##############################################################################

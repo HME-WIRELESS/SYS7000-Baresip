@@ -51,6 +51,7 @@ set(MODULES
   mwi
   natpmp
   netroam
+  nexeo_ib
   opensles
   opus
   opus_multistream
@@ -84,8 +85,7 @@ set(MODULES
   webrtc_aec
   webrtc_aecm
   wincons
-  x11
-
+  x11  
   CACHE STRING "List of modules like 'turn;pipewire;alsa'"
 )
 
