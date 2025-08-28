@@ -14,6 +14,7 @@
 cmake_minimum_required(VERSION 3.18...4.0)
 
 project(baresip VERSION 4.0.0)
+# set(CMAKE_VERBOSE_MAKEFILE ON)
 
 set(PROJECT_SOVERSION 21) # bump if ABI breaks
 
@@ -36,7 +37,17 @@ list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_LIST_DIR}/cmake)
 
 include(GNUInstallDirs)
 include(CheckIncludeFile)
-find_package(RE REQUIRED)
+
+set(APPEND CMAKE_MODULE_PATH /home/jbrasch/workspace/sm/re/build/cmake)
+set(re_DIR "/home/jbrasch/workspace/sm/re/build/cmake")
+# find_package(re CONFIG REQUIRED HINTS /home/jbrasch/workspace/sm/re/build/cmake)
+find_package(re REQUIRED)
+# target_include_directories(re PUBLIC /home/jbrasch/workspace/sm/re/include)
+# if(NOT RE_FOUND)
+#   message(FATAL_ERROR "RE not found")
+# endif()
+
+# find_package(RE REQUIRED)
 
 ##############################################################################
 #
@@ -96,9 +107,6 @@ else()
 endif()
 
 
-
-find_package(re CONFIG REQUIRED HINTS ../re/cmake)
-
 list(APPEND RE_DEFINITIONS
   VERSION="${PROJECT_VERSION_FULL}"
   VER_MAJOR=${PROJECT_VERSION_MAJOR}
@@ -106,8 +114,10 @@ list(APPEND RE_DEFINITIONS
   VER_PATCH=${PROJECT_VERSION_PATCH}
   _GNU_SOURCE
 )
-
 add_compile_definitions(${RE_DEFINITIONS})
+list(APPEND RE_INCLUDE_DIRS
+/home/jbrasch/workspace/sm/re/include/)
+message("********JFB************ RE_INCLUDE_DIRS=${RE_INCLUDE_DIRS}")
 
 include_directories(
   include
@@ -266,8 +276,8 @@ endif()
 
 if(STATIC)
   add_library(baresip STATIC ${SRCS} ${HEADERS})
-  target_link_libraries(baresip PUBLIC ${LINKLIBS} ${MODULES_DETECTED})
-  target_include_directories(baresip PUBLIC include)
+  target_link_libraries(baresip PUBLIC ${LINKLIBS} ${MODULES_DETECTED} re)
+  target_include_directories(baresip PUBLIC include /home/jbrasch/workspace/sm/re/include/)
 else()
   add_library(baresip SHARED ${SRCS} ${HEADERS})
   target_link_libraries(baresip PRIVATE ${LINKLIBS})
