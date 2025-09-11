@@ -51,6 +51,7 @@ set(MODULES
   mwi
   natpmp
   netroam
+  nexeo_zms
   opensles
   opus
   opus_multistream

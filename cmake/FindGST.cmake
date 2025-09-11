@@ -5,6 +5,13 @@ find_path(GST_INCLUDE_DIR
   PATHS /usr/include/gstreamer-1.0
 )
 
+find_path(GST_PLUGINS_INCLUDE_DIR
+  NAMES gst/gstappsrc.h
+  HINTS
+    "${GST_PLUGINS_INCLUDE_DIRS}"
+  PATHS /usr/include/gstreamer-1.0
+)
+
 find_path(GL_INCLUDE_DIR
   NAMES glib.h
   HINTS
